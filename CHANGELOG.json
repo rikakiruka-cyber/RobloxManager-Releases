@@ -1,0 +1,402 @@
+[
+  {
+    "version": "5.0.0",
+    "date": "2026-12-28",
+    "vi": [
+      "Mới: **Hệ thống Đăng nhập Discord & Cấp Key `TRIKA_` (Server Cloudflare Workers + D1)**:",
+      "• **Đăng nhập Discord bắt buộc**: hiển thị avatar tròn, `@username` và thời hạn sử dụng trực tiếp trên góc phải thanh tiêu đề.",
+      "• **Cổng kích hoạt Key `TRIKA_`**: tài khoản chưa có credit nhập mã `TRIKA_...` do Owner cấp để mở khóa; tự động khóa theo 1 máy (HWID) và hỗ trợ Owner Reset HWID.",
+      "• **Tab Admin riêng cho Owner**: quản lý toàn bộ tài khoản đã đăng nhập (tìm kiếm, trạng thái, HWID, Reset HWID, thu hồi credit, Ban/Unban), cấp credit (giờ/ngày/vĩnh viễn) cho từng acc hoặc toàn bộ acc kèm pill thông báo trực quan, tạo/copy/thu hồi key `TRIKA_`.",
+      "Thiết kế lại giao diện chuẩn vector **100% SVG căn giữa** (loại bỏ toàn bộ icon emoji lệch DPI), hiệu ứng chuyển cảnh mượt `180ms` và nâng cấp kiến trúc tự động cập nhật tách repo riêng.",
+      "Tăng cường bảo mật chống dịch ngược: xác thực chữ ký **Ed25519** + tính **HWID SHA-256** + kiểm tra chống debugger ngay trong C++ `NativeEngine.dll`, kết hợp **ReadyToRun + Obfuscar**."
+    ],
+    "en": [
+      "New: **Discord OAuth2 Login & `TRIKA_` License System (Cloudflare Workers + D1)**:",
+      "• **Mandatory Discord Sign-In**: displays circular Discord avatar, `@username`, and active license badge in the top-right title bar.",
+      "• **`TRIKA_` Key Activation Gate**: accounts without active credit unlock via Owner-issued `TRIKA_...` keys, with 1-PC HWID binding and Owner HWID Reset.",
+      "• **Owner-Only Admin Dashboard**: manage all signed-in Discord accounts (search, credit status, HWID, Reset HWID, revoke credit, Ban/Unban), grant hours/days/Lifetime credit to single or all accounts with sleek pill toast summaries, and create/copy/revoke `TRIKA_` keys.",
+      "Full UI redesign with **100% aligned vector SVG icons** (zero misaligned emoji glyphs), smooth `180ms` transitions, and split private-source / public-release auto-update architecture.",
+      "Hardened anti-reverse-engineering: native C++ `NativeEngine.dll` **Ed25519** signature verification, hardware-bound SHA-256 HWID, anti-debug checks, plus **ReadyToRun + Obfuscar** release protection."
+    ]
+  },
+  {
+    "version": "4.4.1",
+    "date": "2026-12-27",
+    "vi": [
+      "Nâng cấp **🛡 Chống Crash GPU (TDR)**:",
+      "• Tự động tắt thêm **Windows DWM Multi-Plane Overlay (`OverlayTestMode = 5`)** kèm sao lưu/khôi phục 1-click — khắc phục lỗi kẹt khung hình D3D11 (`Event 4101 igfx` / `LiveKernelEvent 141`) trên Windows 10/11 dùng Intel HD.",
+      "• Phát hiện chính xác trạng thái **⏳ Chờ Restart máy để kích hoạt** (so sánh thời điểm ghi registry với thời điểm khởi động Windows) để không báo nhầm xanh khi TDR 10s chưa thật sự có hiệu lực.",
+      "Sửa lỗi ghi nhầm cảnh báo `[HEADLESS STUCK]` trong 1 giây cuối khi người dùng bấm nút X đóng cửa sổ Roblox."
+    ],
+    "en": [
+      "Enhanced **🛡 GPU Anti-Crash Guard (TDR)**:",
+      "• Also disables **Windows DWM Multi-Plane Overlay (`OverlayTestMode = 5`)** with full backup/1-click restore — fixes known Windows 10/11 D3D11 `Event 4101 (igfx)` / `LiveKernelEvent 141` hangs on Intel HD iGPUs.",
+      "• Accurately detects **⏳ Reboot Required** status (compares registry apply time against Windows boot time) so the UI never shows green before `TdrDelay=10s` is actually loaded by `dxgkrnl.sys`.",
+      "Fixed false `[HEADLESS STUCK]` log message during the final second when closing a normal Roblox window."
+    ]
+  },
+  {
+    "version": "4.4.0",
+    "date": "2026-12-27",
+    "vi": [
+      "Mới: **🛡 Chống Crash GPU (TDR) & Chẩn đoán Crash tự động** (Cài đặt → 🔧 Hệ thống) xử lý triệt để lỗi treo/reset driver đồ họa (`Event 4101 igfx` / `LiveKernelEvent 141` / mã thoát `0xCFFFFFFF`) thường gặp trên GPU tích hợp (Intel HD) và khi treo nhiều tab:",
+      "• **1-Click Bật Chống Crash GPU**: tự động sao lưu khóa gốc và nâng thời gian chờ GPU Windows (`TdrDelay = 10s`, `TdrDdiDelay = 15s` thay vì `2s/5s` mặc định) kèm khóa **Low-VRAM (`Quality=1`, `FPS≤30`)** và dọn cache cũ an toàn; có nút **Khôi phục TDR mặc định** hoàn tác 100%.",
+      "• **🔍 Chẩn đoán Crash 24h**: quét nhanh Windows Event Log tìm lỗi reset GPU (`4101/141`), tràn RAM (`2004`), treo ứng dụng (`1002`) và tự báo nguyên nhân + cách khắc phục ngay trong app; tự ghi cảnh báo chẩn đoán khi Roblox văng với mã `0xCFFFFFFF`.",
+      "Giảm nhiễu nhật ký `[proxygate]` (bỏ lọc nhầm chữ `tcp_send_errors:0` ở dòng health 30s)."
+    ],
+    "en": [
+      "New: **🛡 GPU Anti-Crash Guard (TDR) & Crash Diagnostics** (Settings → 🔧 System) to prevent display-driver reset crashes (`Event 4101 igfx` / `LiveKernelEvent 141` / exit code `0xCFFFFFFF`) common on integrated GPUs (Intel HD) and multi-tab sessions:",
+      "• **1-Click Enable GPU Anti-Crash**: backs up original registry values, raises Windows GPU TDR timeouts (`TdrDelay = 10s`, `TdrDdiDelay = 15s` vs default `2s/5s`), locks **Low-VRAM (`Quality=1`, `FPS≤30`)**, and cleans stale caches; includes **1-click Restore Default TDR**.",
+      "• **🔍 24h Crash Diagnostics**: scans native Windows Event Logs for GPU TDR resets (`4101/141`), OOM (`2004`), and Roblox AppHangs (`1002`), showing root cause & fix directly inside the app, plus instant log hints on `0xCFFFFFFF` exits.",
+      "Cleaned up `[proxygate]` log filter so healthy 30s stats (`tcp_send_errors:0`) no longer spam `AppLog`."
+    ]
+  },
+  {
+    "version": "4.3.4",
+    "date": "2026-12-27",
+    "vi": [
+      "Sửa triệt để lỗi **mở acc thứ 2 vào game khiến cả 2 tab cùng bị văng mất kết nối (`Error Code: 277`)** khi bật VPN Split-Tunnel:",
+      "• **Ưu tiên mức `High` + RAM `Normal` cho `sing-box.exe` và `proxygate.exe`**: ngăn Windows đẩy trình định tuyến WinTun/ProxyGate xuống pagefile hay bị 2 tab Roblox ăn 100% CPU làm nghẽn gói tin UDP gameplay (`128.116.x.x`) và treo cổng `127.0.0.1:17895`.",
+      "• **Chuyển `assetdelivery.roblox.com` & `thumbnails.roblox.com` sang làn trực tiếp (`direct`)**: khi tab #2 vào Blox Fruits mở hàng trăm kết nối tải mesh/texture/icon sẽ không còn làm nghẽn và rớt nút VPNGate miễn phí (`socks5: request rejected`), đồng thời giữ luồng UDP gameplay đi thẳng làn ưu tiên đầu.",
+      "• **DNS mã hóa trực tiếp (`DoH 1.1.1.1:443`) cho `dns-vpn`**: vừa chống chặn DNS nhà mạng vừa không bị mất DNS hàng loạt khi nút VPNGate đổi server; tự động cập nhật tuyến `/32` khi ProxyGate chuyển sang nút VPN mới."
+    ],
+    "en": [
+      "Fix **joining a game on the 2nd account causing both tabs to disconnect with `Error Code: 277`** under Split-Tunnel VPN:",
+      "• **High CPU & Normal Memory Priority for `sing-box.exe` and `proxygate.exe`**: clears inherited `EcoQoS` / `MEMORY_PRIORITY_BELOW_NORMAL` and raises both VPN packet routers to `HIGH_PRIORITY_CLASS` so 2+ Roblox tabs saturating CPU/RAM never stall WinTun UDP gameplay packets or `127.0.0.1:17895`.",
+      "• **Direct Fast-Lane for `assetdelivery.roblox.com`, `thumbnails.roblox.com`, and UDP Gameplay**: offloads 200+ concurrent Blox Fruits asset/thumbnail HTTPS connections from free VPNGate relays (preventing `socks5: request rejected` drops) while keeping real-time UDP gameplay on a dedicated direct rule.",
+      "• **Direct Encrypted DoH (`1.1.1.1:443`) for `dns-vpn` & Dynamic Relay Bypass**: defeats ISP DNS poisoning with zero VPNGate relay dependency (stopping cascading DNS timeouts) and refreshes the `/32` host bypass route whenever ProxyGate switches relay IPs."
+    ]
+  },
+  {
+    "version": "4.3.3",
+    "date": "2026-12-27",
+    "vi": [
+      "Sửa lỗi **mở tab Roblox thứ 2 bị treo chạy nền không hiện cửa sổ** (tool báo 2 tab nhưng ngoài màn hình chỉ có tab 1, RAM 2–5 MB, CPU 0%, Priority Below Normal):",
+      "• **Bảo vệ toàn diện lúc khởi động tab mới (Boot Protection)**: giữ nguyên `Normal` priority, tắt `EcoQoS`, `MEMORY_PRIORITY_NORMAL`, đủ nhân CPU và **cấm Auto Mode / Auto-Trim / RAM Cap / CPU Cap** đụng vào tiến trình Roblox chưa hiện cửa sổ (tối đa `120 giây`, tối thiểu `45 giây`), đồng thời tự khôi phục về `Normal` nếu bộ tối ưu của Voidstrap (`OptimizeRoblox`) hay Windows hạ ưu tiên sớm khi RAM máy đang cao (`>= 86%`).",
+      "• **Phát hiện & hiển thị trung thực trạng thái cửa sổ**: phân biệt rõ `● Đang khởi động...` (chưa tạo cửa sổ) và `● Treo (Không cửa sổ)` (sau `> 2 phút` vẫn không lên cửa sổ, kèm cảnh báo nhật ký hướng dẫn tắt/mở lại và tắt `Optimize Roblox` trong Voidstrap nếu xung đột) thay vì báo xanh `● Running` gây hiểu nhầm."
+    ],
+    "en": [
+      "Fix **2nd Roblox tab launching headless with no window** (Manager showed 2 tabs while only Tab 1 appeared on screen, stuck at 2–5 MB RAM, 0% CPU, Below Normal priority):",
+      "• **Full Startup Boot Protection**: keeps newly launched windowless Roblox processes at `Normal` priority, `EcoQoS` Off, normal memory priority, full CPU affinity, and exempts them from Auto Mode throttling, Auto-Trim, RAM Cap, and CPU Cap until their window appears (up to `120s`, minimum `45s`) — also restoring `Normal` if Voidstrap's `OptimizeRoblox` or inherited memory priority throttles the booting tab while system RAM is high (`>= 86%`).",
+      "• **Honest Window State Reporting**: distinguishes `● Starting...` (window not created yet) and `● No Window (Stuck)` (still windowless after `> 2m`, with a clear log hint to kill/relaunch or disable Voidstrap's `Optimize Roblox`) instead of falsely reporting green `● Running`."
+    ]
+  },
+  {
+    "version": "4.3.2",
+    "date": "2026-12-27",
+    "vi": [
+      "Sửa lỗi **Authentication Failed (Error Code: 403)** khi mở acc bằng Manager trong lúc VPN đang ở chế độ Proxy API/VIP (không có WinTun): tự đồng bộ đường mạng lấy vé `authentication-ticket` trùng đúng IP mà `RobloxPlayerBeta.exe` sẽ đổi vé, đồng thời tăng số lượt kiểm tra đường hầm VPNGate lên 5 lần để tránh tụt sớm khỏi WinTun.",
+      "Sửa lỗi **danh sách game bị trùng nhiều dòng** (ví dụ Blox Fruits lặp 3 lần, Sol's RNG lặp 4 lần do các sub-place teleport): tự động gộp các sub-place cùng `UniverseId` về đúng **1 game duy nhất** theo `rootPlaceId` chuẩn (và tự ánh xạ sub-place cũ về `rootPlaceId` khi mở game).",
+      "Gỡ bỏ nhãn `Engine: C++ Native` trên thanh tiêu đề để giao diện gọn gàng hơn."
+    ],
+    "en": [
+      "Fix **Authentication Failed (Error Code: 403)** when launching accounts while VPN is in API/VIP Proxy fallback mode: aligns `authentication-ticket` requests with the exact network path `RobloxPlayerBeta.exe` uses to redeem tickets, and increases VPNGate tunnel warm-up probes to 5 so WinTun does not prematurely downgrade.",
+      "Fix **duplicate games in the Game Picker** (e.g. 3× Blox Fruits, 4× Sol's RNG caused by teleport sub-places): automatically deduplicates entries sharing the same `UniverseId` into a single entry using the Universe's official `rootPlaceId` (and normalizes legacy sub-place IDs on launch).",
+      "Removed the `Engine: C++ Native` badge from the title bar for a cleaner header."
+    ]
+  },
+  {
+    "version": "4.3.1",
+    "date": "2026-12-27",
+    "vi": [
+      "Sửa triệt để lỗi **chạy 2+ tab Roblox bấm qua tab nào tab đó ăn CPU rất cao còn tab kia bị đứng màn hình**:",
+      "• **Chia đều CPU tự động (Fair-Share)**: thêm tuỳ chọn bật sẵn *Chia đều CPU cho cả tab đang bấm* (Cài đặt → Hiệu năng); khi chạy 2 tab app tự chia đều tối đa `42%` mỗi tab (`28%` với 3 tab, giữ `15%` trống cho Windows/DWM) — bấm qua lại giữa các tab không còn giật tăng vọt CPU hay giành hết tài nguyên của tab kia.",
+      "• **Chống đói GPU/CPU cho cửa sổ đang hiển thị**: giữ mức ưu tiên `Normal` (CPU & WDDM GPU) và tắt `EcoQoS` cho mọi cửa sổ Roblox đang hiện trên màn hình (tránh lỗi đứng khung hình D3D11 trên Intel HD / CPU 4 luồng), chỉ hạ `BelowNormal + EcoQoS + Low GPU` khi ẩn cửa sổ bằng nút **Ẩn Chạy Nền** hoặc thu nhỏ xuống thanh tác vụ.",
+      "Giảm nhiễu nhật ký lỗi `SetProcessWorkingSetSizeEx (Win32 87)` (giãn chu kỳ thử lại lên 5 phút khi dùng chung bộ tối ưu của Voidstrap)."
+    ],
+    "en": [
+      "Fix **running 2+ Roblox tabs causing the clicked tab to spike CPU while freezing the other tab's screen**:",
+      "• **Automatic Fair-Share CPU Distribution**: enabled *Fair-share CPU across active tab too* by default (Settings → Performance); with 2+ tabs running, evenly caps each tab (`42%` each for 2 tabs, `28%` each for 3 tabs, reserving `15%` for Windows/DWM) so switching focus never spikes CPU or starves sibling tabs.",
+      "• **Zero Priority / iGPU Starvation on Visible Windows**: keeps `Normal` CPU & WDDM GPU priority (and `EcoQoS` off) on visible side-by-side Roblox windows so D3D11 swapchains never freeze on Intel HD / 4-thread CPUs; reserves aggressive `BelowNormal + EcoQoS + Low GPU` for hidden (**Hide Background**) or minimized windows.",
+      "Increased `SetProcessWorkingSetSizeEx (Win32 87)` retry backoff to 5 minutes to stop log spam when running alongside Voidstrap's optimizer."
+    ]
+  },
+  {
+    "version": "4.3.0",
+    "date": "2026-12-27",
+    "vi": [
+      "Thiết kế lại toàn bộ giao diện theo phong cách **Hardware Telemetry / Công cụ tối ưu RAM & CPU chuyên nghiệp**: bỏ hình nền mascot và vệt sáng neon gây rối, thay bằng nền đen nhám Carbon Pro (`#0B0E14`) kết hợp lưới vi mô kỹ thuật, thẻ phẳng độ tương phản cao (`≥ 4.5:1`), viền nhấn đỉnh màu cho từng chỉ số RAM / CPU / Acc, số liệu đơn cách `Consolas` và thanh bên docked gọn gàng.",
+      "Nâng cấp toàn bộ 6 bảng màu chủ đề (`Carbon Pro`, `Cobalt Ops`, `Emerald Core`, `Crimson OC`, `Rose Quartz`, `Studio Light`) kèm thẻ chọn màu trực quan dạng lưới 2 cột hiển thị trước 3 màu chủ đạo.",
+      "Làm gọn hoàn toàn **Cài đặt hệ thống** thành 3 tab ngăn nắp (`⚡ Hiệu năng`, `🎨 Giao diện`, `🔧 Hệ thống`) với bố cục 2 cột gọn gàng, không còn phải cuộn dài.",
+      "Nâng cấp **Trung tâm Trợ giúp (Help)** chi tiết đầy đủ 6 mục gập/mở song ngữ VI/EN: Tối ưu RAM/CPU & Preset, Multi-Roblox & Server VIP, VPN Riêng Split-Tunnel, Lưới Cửa Sổ 2D, Low-VRAM / Dọn Cache / Discord Bot và mục Hỏi đáp xử lý lỗi (FAQ)."
+    ],
+    "en": [
+      "Complete **Hardware Telemetry / Pro RAM & CPU Utility UI redesign**: removed the cluttered mascot watermark and garish neon blobs in favor of a matte Carbon Pro (`#0B0E14`) precision micro-grid canvas, high-contrast solid-matte cards (`≥ 4.5:1`), color-coded top telemetry rails (RAM / CPU / Instances), tabular `Consolas` readouts, and a sleek docked left rail.",
+      "Upgraded all 6 color themes (`Carbon Pro`, `Cobalt Ops`, `Emerald Core`, `Crimson OC`, `Rose Quartz`, `Studio Light`) with a 2-column visual color-swatch selector.",
+      "Streamlined **System Settings** into a compact 3-tab drawer (`⚡ Performance`, `🎨 Appearance`, `🔧 System`) with 2-column controls so every option fits cleanly without endless scrolling.",
+      "Expanded the **Help Center** into 6 detailed collapsible bilingual (VI/EN) guides covering RAM/CPU Presets & Hang Guard, Multi-Roblox & VIP Servers, Split-Tunnel VPN, 2D Window Grid, Low-VRAM/Cache/Discord Bot, and a Troubleshooting FAQ."
+    ]
+  },
+  {
+    "version": "4.2.3",
+    "date": "2026-12-27",
+    "vi": [
+      "Sửa lỗi **Voidstrap / Bloxstrap / Fishstrap hiện `Unknown Location` và kẹt màn hình xanh vào game khi bật VPN**: chỉ định tuyến tên miền Roblox/Captcha cho bootstrapper (giữ `ipinfo.io`, Discord RPC, GitHub đi mạng gốc Việt Nam để không bị lỗi `429 Too Many Requests` trên IP VPN dùng chung).",
+      "Tách luồng thông minh khi vào game với VPN: cho gói **UDP gameplay thời gian thực (RakNet)**, tải map/texture nặng **`*.rbxcdn.com`** (100+ MB) và beacon đo ping vùng đi thẳng mạng gốc tốc độ cao, chỉ đưa API/WebView đăng nhập, danh sách Server, Server VIP & ghép trận qua VPN quốc tế — hết nghẽn đường hầm và hết đứng hình khi load Blox Fruits.",
+      "Thêm thời gian đệm 45 giây khi tab Roblox vừa mở để load xong map trước khi áp giới hạn CPU/RAM nền, kèm fallback giới hạn RAM mềm tránh lỗi `SetProcessWorkingSetSizeEx (Win32 87)` khi dùng chung bộ tối ưu của Voidstrap."
+    ],
+    "en": [
+      "Fix **Voidstrap / Bloxstrap / Fishstrap showing `Unknown Location` and stalling on the blue game-join screen with VPN on**: scopes bootstrapper VPN routing strictly to Roblox/Captcha domains so `ipinfo.io` server-location lookups, Discord RPC, and GitHub stay on direct internet (avoiding `429 Too Many Requests` on shared VPN exit IPs).",
+      "Smart Split-Tunnel game-join fast-lane: routes real-time **UDP RakNet gameplay**, bulk **`*.rbxcdn.com`** asset downloads (100+ MB meshes/textures), and regional `1px.gif` latency beacons directly over local fiber while keeping Roblox Web/Auth/Matchmaking/Servers/VIP APIs on the foreign VPN — eliminating tunnel congestion and blue-screen loading freezes.",
+      "Added a 45-second startup warm-up grace period before applying background CPU/RAM caps to newly launched Roblox tabs, plus a soft working-set fallback for `SetProcessWorkingSetSizeEx (Win32 87)` when running alongside Voidstrap's optimizer."
+    ]
+  },
+  {
+    "version": "4.2.2",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi **Hết thời gian kết nối VPN quốc tế khi chọn vùng SG / TW / US lúc không có máy chủ online**: phát hiện ngay `stored 0 filtered nodes` (~1.5 giây thay vì treo chờ 35 giây) và tự động chuyển ngay sang vùng quốc tế gần nhất đang hoạt động (`JP / KR / SG / TW / TH / US`, loại trừ `VN`) kèm thông báo rõ `(SG offline)`.",
+      "Đổi thuật toán chọn máy chủ ProxyGate từ `speed` sang `score`: ưu tiên cụm máy chủ Đại học Tsukuba (uptime 60+ ngày, cổng 443, ổn định cao, ~86ms từ Việt Nam) thay vì các node dân dụng `uptime = 0` hay bị rớt/chặn cổng.",
+      "Tự động dọn cache cũ `proxygate.db` trước khi kết nối và giảm timeout thử node từ `15s` xuống `8s` để tránh mất thời gian gọi lại máy chủ cũ đã ngừng hoạt động."
+    ],
+    "en": [
+      "Fix **Timed out connecting to foreign VPN relay when SG / TW / US has 0 online relays**: detects `stored 0 filtered nodes` immediately (~1.5s instead of hanging 35s) and automatically falls back to the fastest live foreign region (`JP / KR / SG / TW / TH / US`, excluding `VN`) with clear `(SG offline)` status.",
+      "Switched ProxyGate node ranking from `speed` to `score`: prioritizes high-uptime University of Tsukuba backbone relays (60+ days uptime, port 443, ~86ms RTT from VN) instead of flaky `uptime=0` residential nodes that time out or drop DNS mid-game.",
+      "Clears stale `proxygate.db` cache before connect and lowers per-relay `connectTimeout` from `15s` to `8s` so ProxyGate never wastes 20+ seconds dialing dead cached relays."
+    ]
+  },
+  {
+    "version": "4.2.1",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi **Xếp Lưới / chỉnh kích thước tab không thu nhỏ được cửa sổ Roblox**: tự động thoát trạng thái phóng to (`IsZoomed` → `SW_SHOWNOACTIVATE`) trước khi xếp lưới và dùng cờ Win32 `SWP_NOSENDCHANGING` để vượt giới hạn kích thước tối thiểu `800×600` (`WM_GETMINMAXINFO`) của Roblox mà hoàn toàn không đụng bộ nhớ game.",
+      "Sửa lỗi tiêu đề cửa sổ bị lặp `[#1] [#1] [#1] Roblox` mỗi lần bấm xếp lưới.",
+      "Sửa lỗi giao diện mục **Lưới Cửa Sổ** bị cắt lề phải trên màn hình nhỏ (`1440×900` / `1366×768`): tắt cuộn ngang, tách thanh nút hành động và thanh trượt Chiều rộng / Chiều cao / Khoảng cách tự co giãn vừa khung, đồng thời tự động áp dụng kích thước mới lên cửa sổ ngay khi kéo thanh trượt (debounce 150ms) và cập nhật đúng mục `Tuỳ chỉnh`."
+    ],
+    "en": [
+      "Fix **Tile Grid / tab size sliders not shrinking Roblox windows**: automatically un-maximizes zoomed windows (`IsZoomed` → `SW_SHOWNOACTIVATE`) before tiling and passes Win32 `SWP_NOSENDCHANGING` to bypass Roblox's `800×600` `WM_GETMINMAXINFO` clamp cleanly with zero memory/DLL injection.",
+      "Fix repeated `[#1] [#1] [#1] Roblox` window title prefix stacking on re-tile.",
+      "Fix **Window Grid** right-edge UI clipping on smaller monitors (`1440×900` / `1366×768`): disables horizontal overflow, stacks status & action buttons responsively, lays out Width/Height/Gap sliders cleanly, live-resizes open windows 150ms after slider moves, and properly switches the preset dropdown to `Custom`."
+    ]
+  },
+  {
+    "version": "4.2.0",
+    "date": "2026-12-26",
+    "vi": [
+      "Mới: Dời toàn bộ tính năng **Lưới Cửa Sổ (Window Grid)** sang một mục riêng trên thanh menu bên trái (biểu tượng lưới 4 ô), giúp trang Tổng quan gọn gàng hơn.",
+      "Mới: **Bảng sắp xếp thứ tự tab 2D trực quan (từ trái sang phải rồi xuống dưới)** — kéo thả trực tiếp thẻ tab vào ô khác để đổi vị trí (`#1 ↔ #4`) hoặc bấm nút `◀ ▶ ▲ ▼` để dời trái/phải/lên hàng/xuống hàng và tự động xếp lại ngay trên màn hình thật, kèm mô phỏng lưới khi chưa mở game.",
+      "Mới: **Tuỳ chỉnh kích thước & bố cục tab tự do** — thanh trượt chỉnh Chiều rộng (`240–1280 px`), Chiều cao (`160–800 px`), Khoảng cách giữa các ô (`0–24 px`), chọn số tab mỗi hàng (`Tự động` hoặc `2–6 tab/hàng`), mẫu kích thước nhanh (`320×220`, `400×280`, `480×320`, `640×360`, `Tự chia kín màn`), công tắc ẩn/hiện nhãn số `#1, #2, #3...`, và nút Khóa Vị Trí / Ẩn Chạy Nền / Hiện Toàn Bộ.",
+      "Cải thiện VPN: Bổ sung loại trừ tự động các card VPN bên thứ 3 (HotspotShield, NordLynx, Proton, Mullvad, Surfshark, ExpressVPN) khi nhận diện card mạng vật lý."
+    ],
+    "en": [
+      "New: Moved **Window Grid** to its own dedicated left-sidebar tab (4-tile grid icon), keeping Overview cleaner.",
+      "New: **Interactive 2D Tab Order Board (left-to-right, then row-by-row)** — drag and drop any tab card onto another slot to swap (`#1 ↔ #4`) or use `◀ ▶ ▲ ▼` buttons to move left/right/up/down and live re-tile on your monitor, with a 6-slot visual preview when no Roblox windows are open.",
+      "New: **Custom tab size & layout controls** — live sliders for Tab Width (`240–1280 px`), Tab Height (`160–800 px`), Tile Gap (`0–24 px`), Tabs-per-Row selector (`Auto` or `2–6 tabs/row`), quick presets (`320×220`, `400×280`, `480×320`, `640×360`, `Auto Fit`), `#1/#2/#3` badge toggle, plus Lock Positions / Hide Background / Show All.",
+      "VPN improvement: Added third-party VPN adapter filtering (HotspotShield, NordLynx, Proton, Mullvad, Surfshark, ExpressVPN) during physical NIC detection."
+    ]
+  },
+  {
+    "version": "4.1.0",
+    "date": "2026-12-26",
+    "vi": [
+      "Mới: Thêm chế độ **VPN Quốc Tế Miễn Phí (Nhật / Sing / Hàn / Đài Loan / Mỹ)** qua `ProxyGate v0.0.7` (VPNGate chính chủ ĐH Tsukuba, xác thực SHA-256, không cần đăng ký) — đổi hẳn IP của riêng Roblox ra nước ngoài (`loc=JP/SG/KR/US`) để mở sạch danh sách Servers, Server VIP, trang game và tránh lỗi giới hạn 429 của WARP (do Cloudflare WARP vẫn giữ vùng `loc=VN`), trong khi Chrome và toàn máy giữ nguyên IP Việt Nam.",
+      "Sửa lỗi tab **Servers / Private Servers** bên trong game Roblox bị màn hình trắng: bổ sung luật Split-Tunnel riêng cho tiến trình con `msedgewebview2.exe` khi truy cập các tên miền Roblox (`roblox.com`, `rbxcdn.com`, `arkoselabs.com`...) và phân giải DNS qua `dns-vpn`, không ảnh hưởng Chrome hay WebView của ứng dụng khác."
+    ],
+    "en": [
+      "New: Added **Free Foreign VPN (Japan / Singapore / Korea / Taiwan / US)** backed by SHA-256 verified `ProxyGate v0.0.7` (University of Tsukuba VPNGate, zero signup) — changes Roblox's IP country outside Vietnam (`loc=JP/SG/KR/US`) to unblock Roblox Servers, VIP Servers, game pages, and eliminate WARP's shared-IP 429 rate limits (since Cloudflare WARP keeps `loc=VN`), while Chrome and the rest of your PC keep your local IP.",
+      "Fix blank white **Servers / Private Servers** page inside Roblox Player: routes Roblox's embedded `msedgewebview2.exe` child process for Roblox domains (`roblox.com`, `rbxcdn.com`, `arkoselabs.com`, etc.) through the VPN tunnel and `dns-vpn` without touching Chrome or other apps' WebViews."
+    ]
+  },
+  {
+    "version": "4.0.7",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi cửa sổ đăng nhập Roblox bị màn hình trắng không tải được dù VPN WARP đã bật: Roblox chặn/treo đường dẫn `/login` với IP định vị Việt Nam (`loc=VN`, kể cả qua Cloudflare WARP), trong khi trang chính thức `/NewLogin` tải ngay giao diện đăng nhập (`react-login-web-app`) trong ~0.6 giây. Đã chuyển WebView2 sang `https://www.roblox.com/NewLogin` và hiển thị rõ mã lỗi nếu trang không tải được."
+    ],
+    "en": [
+      "Fix blank white screen in the Roblox sign-in WebView2 window even with WARP VPN active: Roblox tarpits `/login` for `loc=VN` IPs (including Cloudflare WARP), whereas the official `/NewLogin` endpoint loads `react-login-web-app` in ~0.6s. Switched WebView2 to `https://www.roblox.com/NewLogin` and added clear navigation error reporting."
+    ]
+  },
+  {
+    "version": "4.0.6",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi `sing-box exited early` / `open interface take too much time to finish!` trên Windows: đưa TUN stack trở về `gvisor` (mở WinTun nhanh ~2 giây thay vì bị treo như `mixed`), bắt trọn dòng lỗi `FATAL` ở đầu dòng và kích hoạt cơ chế tự chuyển dự phòng sang chế độ Proxy API/VIP cả khi `sing-box` tự thoát sớm ở bước mở WinTun.",
+      "Sửa lỗi `www.roblox.com refused to connect (ERR_CONNECTION_REFUSED)` trong cửa sổ đăng nhập WebView2 trên nhà mạng Việt Nam (bị đầu độc DNS về 127.0.0.1): ép WebView2 giải phân giải tên miền qua proxy VPN (`--host-resolver-rules=\"MAP * ~NOTFOUND , EXCLUDE 127.0.0.1\"`) thay vì dùng DNS cục bộ của Windows."
+    ],
+    "en": [
+      "Fix `sing-box exited early` / `open interface take too much time to finish!` on Windows: restores the userspace `gvisor` TUN stack (opens WinTun in ~2s instead of hanging like `mixed`), captures column-0 `FATAL` stderr lines, and triggers automatic fallback to API/VIP Proxy mode even when `sing-box` exits early during WinTun open.",
+      "Fix `www.roblox.com refused to connect (ERR_CONNECTION_REFUSED)` in the WebView2 sign-in window on ISPs that poison DNS to 127.0.0.1: passes `--host-resolver-rules=\"MAP * ~NOTFOUND , EXCLUDE 127.0.0.1\"` alongside `--proxy-server` so WebView2 resolves hostnames strictly through the VPN tunnel."
+    ]
+  },
+  {
+    "version": "4.0.5",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa triệt để lỗi vòng lặp định tuyến WinTun khiến VPN Split-Tunnel bật lên nhưng không thông mạng (`VPN tunnel did not pass traffic`): định tuyến WireGuard qua outbound vật lý `direct-phys` (`bind_interface` + `inet4_bind_address` dùng `IP_UNICAST_IF`), chỉ định rõ `default_interface` theo card mạng vật lý, cài route `/32` tạm thời cho endpoint VPN để gói tin mã hóa không bao giờ quay ngược vào card WinTun, chuyển TUN stack sang `mixed`, ghi rõ lỗi probe vào log, và tự động dự phòng sang chế độ Proxy API/VIP nếu WinTun gặp xung đột trên máy."
+    ],
+    "en": [
+      "Fix Windows WinTun routing loop where Split-Tunnel started cleanly yet failed with `VPN tunnel did not pass traffic`: routes WireGuard via a physical `direct-phys` outbound (`bind_interface` + `inet4_bind_address` using `IP_UNICAST_IF`), sets explicit `default_interface` to the physical NIC, installs a temporary `/32` host bypass route for the VPN endpoint so encrypted UDP packets never loop back into WinTun, switches TUN stack to `mixed`, logs exact probe errors, and automatically falls back to API/VIP Proxy mode if WinTun conflicts on a host."
+    ]
+  },
+  {
+    "version": "4.0.4",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi kiểm tra cập nhật báo HTTP 403 (`Update server returned error 403`) khi GitHub API hết hạn mức 60 lượt/giờ theo IP: tự động chuyển sang cơ chế đọc tag qua trang Releases và lấy ghi chú từ `CHANGELOG.json` gốc (không bao giờ bị giới hạn 403)."
+    ],
+    "en": [
+      "Fix `Update server returned error 403` when GitHub API hits its 60 req/hr unauthenticated IP rate limit: automatically falls back to the Releases web redirect and raw `CHANGELOG.json` (never rate-limited)."
+    ]
+  },
+  {
+    "version": "4.0.3",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi treo `open interface take too much time to finish!` khi khởi tạo WinTun: gửi tín hiệu `CTRL_C` tắt `sing-box` êm ái để Windows giải phóng sạch card mạng ảo WinTun thay vì kill cứng, tăng thời gian chờ tạo WinTun lên 35 giây, và tự động chuyển sang chế độ Proxy API/VIP (không cần WinTun) nếu driver WinTun trên Windows đang bị kẹt trước khi khởi động lại máy."
+    ],
+    "en": [
+      "Fix `open interface take too much time to finish!` during WinTun setup: sends graceful `CTRL_C` shutdown to `sing-box` so Windows cleanly releases the WinTun adapter instead of hard-killing it, raises WinTun init wait to 35s, and automatically falls back to API/VIP Proxy mode (zero WinTun) if Windows' WinTun PnP stack is wedged until reboot."
+    ]
+  },
+  {
+    "version": "4.0.2",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi `WireGuard is not ready yet` khi bật Split-Tunnel VPN: chờ đúng tín hiệu `sing-box started` (sau khi khởi tạo xong card mạng ảo WinTun và WireGuard endpoint) trước khi kiểm tra kết nối tới Roblox, tăng timeout kiểm tra handshake đầu tiên lên 8 giây x 3 lần, và bật `--disable-color` để bỏ ký tự màu ANSI trong log."
+    ],
+    "en": [
+      "Fix `WireGuard is not ready yet` when enabling Split-Tunnel VPN: waits for the `sing-box started` signal (after WinTun adapter & WireGuard endpoint finish initializing) before probing Roblox, increases initial handshake probe to 8s × 3 retries, and passes `--disable-color` for clean logs."
+    ]
+  },
+  {
+    "version": "4.0.1",
+    "date": "2026-12-26",
+    "vi": [
+      "Sửa lỗi nghiêm trọng VPN Split-Tunnel trên Windows tắt IPv6: sing-box báo `listen udp6 [::]: An invalid argument was supplied` khiến mọi kết nối đăng nhập/API Roblox báo lỗi SSL (`The SSL connection could not be established`). Nay tự nhận diện IPv4 card mạng vật lý (`inet4_bind_address`), chuyển đường hầm WireGuard/TUN sang IPv4-only với MTU 1280 và keepalive 25 giây.",
+      "Mới: Kiểm tra thông mạng thực tế tới Roblox ngay khi bật VPN (tránh báo Đã bật nhưng endpoint bị nhà mạng chặn) và hiển thị chi tiết nguyên nhân gốc (InnerException) nếu lỗi mạng/SSL xảy ra."
+    ],
+    "en": [
+      "Critical fix for Roblox Split-Tunnel VPN on Windows PCs with IPv6 disabled: sing-box failed with `listen udp6 [::]: An invalid argument was supplied`, causing Roblox login/API calls to fail with `The SSL connection could not be established`. Now auto-detects the physical NIC IPv4 (`inet4_bind_address`), runs WireGuard/TUN in IPv4-only mode with MTU 1280 and 25s persistent keepalive.",
+      "New: Live tunnel verification to Roblox right after VPN starts (never falsely reports connected if endpoint is blocked) and surfaces inner exception details on SSL/network errors."
+    ]
+  },
+  {
+    "version": "4.0.0",
+    "date": "2026-12-26",
+    "vi": [
+      "Mới: VPN riêng cho Roblox (Split-Tunnel) — chỉ fake IP/VPN cho Roblox (API đăng nhập, giải mã link Server VIP, WebView2, RobloxPlayerBeta, Bloxstrap, Fishstrap, Voidstrap), Chrome và toàn bộ máy vẫn giữ nguyên mạng gốc 100%. Hỗ trợ Cloudflare WARP miễn phí (tự đăng ký 1-click), file WireGuard (.conf) và Proxy SOCKS5/HTTP, kèm công cụ kiểm tra IP gốc vs IP Roblox và tự tắt sạch kể cả khi app bị crash.",
+      "Mới: Cửa sổ lưới nhỏ đánh số #1, #2, #3, #4... gọn gàng trên màn hình (chọn kích thước 320×220, 400×280, 480×320 hoặc Tự chia kín màn), gắn nhãn số nổi ở góc cửa sổ (tự ẩn khi bị Chrome/app khác che), nút Khóa Vị Trí không cho dời đi/kéo lệch, và nút Ẩn Chạy Nền / Hiện Toàn Bộ.",
+      "Mới: Nâng cấp Multi-Roblox chuẩn Roblox Account Manager — giữ đồng thời cả ROBLOX_singletonMutex và ROBLOX_singletonEvent, có công tắc bật/tắt ngay trong Cài đặt.",
+      "Mới (gộp từ bản tối ưu mới): Tối ưu đồ họa Low-VRAM cho Roblox (GlobalBasicSettings_13.xml: Quality=1, FPS cap, ReducedMotion, tự backup & khôi phục gốc 1-click) và tự động dọn Cache/Log cũ của Roblox + Bloxstrap/Fishstrap/Voidstrap định kỳ (bỏ qua file đang mở nên không crash game).",
+      "Mới (gộp từ bản tối ưu mới): Biểu tượng Khay hệ thống (System Tray) chạy nền siêu nhẹ, Preset nhanh 1-click (Chơi / Cân bằng / Treo AFK), hạ ưu tiên GPU WDDM (BelowNormal), phân bổ core tự động chừa Core 0, tự tối ưu chính app (EcoQoS) và hỗ trợ thêm Roblox UWP.",
+      "Tối ưu & sửa lỗi: Nhúng sẵn C++ NativeEngine.dll đa luồng (SRWLOCK + chống process ma + hỗ trợ cửa sổ ẩn WINDOWSCLIENT) ngay trong file exe; bật SeIncreaseQuotaPrivilege/SeDebugPrivilege để tránh lỗi Win32 1314 khi giới hạn RAM; thay WMI bằng NtQueryInformationProcess (không còn đơ/tốn CPU khi có Roblox mới); chuyển việc áp cap CPU/RAM/AutoMode sang luồng nền để UI luôn mượt.",
+      "Sửa lỗi: Vá rò rỉ handle tiến trình ở BringToFront/KillProcess (từng gây process ma), sửa lỗi không dừng gameTimer khi thoát, đồng bộ ComboBox tần suất quét giữa Tổng quan và Cài đặt, lưu trạng thái AutoMode sau khi khởi động lại, và sửa lỗi cấu trúc CHANGELOG.json làm mất lịch sử các bản cũ."
+    ],
+    "en": [
+      "New: Per-Roblox Split-Tunnel VPN — routes ONLY Roblox (login API, VIP server link resolver, WebView2, RobloxPlayerBeta, Bloxstrap, Fishstrap, Voidstrap) through VPN while Chrome and the rest of your PC keep 100% direct internet. Supports free 1-click Cloudflare WARP, WireGuard (.conf), and SOCKS5/HTTP proxies, with side-by-side Direct vs Roblox IP check and crash-safe automatic teardown.",
+      "New: Compact numbered window grid (#1, #2, #3, #4...) neatly arranged on screen (320×220, 400×280, 480×320, or Auto-Fit), click-through corner slot badges (auto-hidden when covered by Chrome/other apps), Position Lock (prevents dragging/resizing), and Hide to Background / Show All toggle.",
+      "New: Upgraded Multi-Roblox (RAM-style) — holds both ROBLOX_singletonMutex and ROBLOX_singletonEvent simultaneously, with a toggle in Settings.",
+      "New (merged optimizations): Low-VRAM Roblox graphics optimizer (GlobalBasicSettings_13.xml: Quality=1, FPS cap, ReducedMotion, automatic backup & 1-click restore) plus safe periodic Roblox & bootstrapper cache/log cleaner (skips locked files so active games never crash).",
+      "New (merged optimizations): Lightweight Win32 System Tray icon, 1-click Presets (Play / Balanced / AFK Farm), WDDM BelowNormal GPU priority, Core-0-reserved affinity distribution, self-EcoQoS for the Manager, and Roblox UWP support.",
+      "Performance & fixes: Embedded thread-safe C++ NativeEngine.dll (SRWLOCK + zombie filter + hidden WINDOWSCLIENT detection) into the single-file exe; enabled SeIncreaseQuotaPrivilege/SeDebugPrivilege to fix Win32 1314 RAM cap failures; replaced WMI with NtQueryInformationProcess (zero WMI spikes); moved CPU/RAM/AutoMode enforcement off the UI thread.",
+      "Bug fixes: Fixed process handle leaks in BringToFront/KillProcess, stopped leaked gameTimer on exit, synced Poll rate dropdowns between Overview and Settings, persisted AutoMode across restarts, and repaired corrupted CHANGELOG.json history."
+    ]
+  },
+  {
+    "version": "3.6.2",
+    "date": "2026-11-11",
+    "vi": [
+      "Sửa lỗi: Hiện Roblox đang chạy trong khi thực tế chưa mở (process đã thoát nhưng còn bị Voidstrap/Bloxstrap giữ handle, Task Manager không hiện). Nay nhận biết process đã chết bằng HasExited hoặc số thread = 0 và bỏ qua.",
+      "Mới: Tuỳ chọn “Áp giới hạn RAM cả acc đang chơi”. Trước đây acc đang chơi (hoặc acc duy nhất) luôn được miễn giới hạn RAM nên RAM vẫn vượt mức đã đặt. Mặc định tắt (để không giật); bật nếu muốn ép đúng mức giới hạn cho mọi acc.",
+      "Sửa lỗi: Giới hạn RAM cứng không còn ép đột ngột (vd 1.4 GB → 256 MB trong một lần gây page-fault hàng loạt, game đứng hình/Not Responding) mà hạ dần mỗi lượt quét (~75% RAM hiện tại) cho tới mức đã chọn.",
+      "Sửa lỗi nghiêm trọng: Danh sách hiện nhiều Roblox “ma” (0 MB, 0%) trong khi Task Manager chỉ có 1, và app tự mở trùng thêm Roblox. Nguyên nhân: app đoán process ma theo RAM thấp nên coi nhầm Roblox nền đang bị trim/giới hạn RAM là đã mất → báo văng giả → tự mở lại acc. Nay chỉ hỏi thẳng Windows (PID còn sống hay không), không đoán theo RAM.",
+      "Sửa lỗi: Nếu Windows/native engine lỡ thiếu một process trong lần quét nhưng process vẫn sống thì không báo văng (tránh báo Discord sai và mở lại acc trùng).",
+      "Mới: Chống treo — acc bị Not Responding sẽ được tự gỡ giới hạn CPU/RAM/EcoQoS/priority thấp và nghỉ ép 2 phút để tự hồi phục, giảm tình trạng game đứng rồi bị Roblox ngắt kết nối.",
+      "Sửa lỗi: Chọn English nhưng phần Giới hạn CPU/RAM trong Cài đặt vẫn hiện tiếng Việt, và một số dòng log lỗi Win32/ProcessMonitor chưa dịch — nay dịch đủ.",
+      "Mới: Cho phép đặt giới hạn RAM cứng dưới 1 GB theo bước 256 MB: 256, 512, 768 MB, 1 GB, 1.25 GB ... 4 GB (sàn 256 MB); config cũ tự chuẩn hoá về bội số 256. Dưới 1 GB hiện cảnh báo đỏ vì Roblox có thể đứng hình do page-fault liên tục.",
+      "Sửa lỗi: Đọc log Roblox mỗi 12 giây vẫn đọc lại gần hết file log (offset lưu sai do buffer) → nay chỉ đọc phần mới theo đúng số byte đã xử lý, không có dữ liệu mới thì không mở file; giảm giật và tranh I/O trên máy yếu/HDD.",
+      "Sửa lỗi: Nếu app bị crash cứng, giới hạn CPU (Job Object) còn kẹt trên Roblox và lần sau không gỡ được → nay Job đặt tên theo PID, mở app lại sẽ tự gỡ giới hạn CPU/RAM/EcoQoS còn sót.",
+      "Mới: Slider giới hạn CPU hiện cảnh báo đỏ khi kéo dưới 30% (game có thể khựng, rớt mạng, bị Roblox ngắt kết nối giống như văng).",
+      "Sửa lỗi: Nút Tối ưu acc trong chi tiết tài khoản không còn chạy trên luồng giao diện nên không bị đơ."
+    ],
+    "en": [
+      "Fix: Showed a running Roblox while none was actually open (the process had exited but was still held by a Voidstrap/Bloxstrap handle and hidden from Task Manager). Dead processes are now detected via HasExited or a thread count of 0 and ignored.",
+      "New: “Apply RAM limit to the active account too” option. Previously the active (or only) account was always exempt from the RAM limit, so its RAM could exceed the chosen level. Off by default (to avoid stutter); turn it on to enforce the limit on every account.",
+      "Fix: The hard RAM limit no longer clamps abruptly (e.g. 1.4 GB → 256 MB at once, causing a page-fault storm and freezes/Not Responding); it now steps down each scan (~75% of current RAM) until the chosen level.",
+      "Critical fix: The list showed several “ghost” Roblox entries (0 MB, 0%) while Task Manager had only one, and the app opened duplicate Roblox windows. Cause: ghosts were guessed from low RAM, so background Roblox trimmed/RAM-limited by the app was treated as gone → false crash → auto-reopen. The app now asks Windows directly whether the PID is alive instead of guessing from RAM.",
+      "Fix: If a process is momentarily missing from a scan but is still alive, it is not reported as a crash (no false Discord alerts, no duplicate reopen).",
+      "New: Hang guard — an account that becomes Not Responding automatically gets its CPU/RAM/EcoQoS/low-priority limits removed and is left alone for 2 minutes so it can recover, reducing freezes followed by Roblox disconnects.",
+      "Fix: With English selected, the CPU/RAM limit section in Settings (and some Win32/ProcessMonitor log lines) still showed Vietnamese — everything is now translated.",
+      "New: Hard RAM limits in 256 MB steps: 256, 512, 768 MB, 1 GB, 1.25 GB ... 4 GB (floor 256 MB); old configs are normalised to multiples of 256. Below 1 GB a red warning explains Roblox may freeze from constant page faults.",
+      "Fix: The Roblox log reader (every 12 s) still re-read almost the whole log file because the saved offset was wrong due to buffering → it now reads only new data using the exact processed byte offset, and does not open the file when nothing is new; less stutter and I/O contention on weak PCs/HDDs.",
+      "Fix: After a hard app crash, the CPU limit (Job Object) stayed on Roblox and could not be removed next time → Jobs are now named per PID, and relaunching the app automatically clears leftover CPU/RAM/EcoQoS limits.",
+      "New: The CPU limit slider shows a red warning below 30% (the game may stutter, lose network and be disconnected by Roblox, which looks like a crash).",
+      "Fix: The per-account Optimize button no longer runs on the UI thread, so it cannot freeze the window."
+    ]
+  },
+  {
+    "version": "2.6.5",
+    "date": "2026-11-10",
+    "vi": [
+      "Sửa lỗi process ma, chống treo Not Responding, hạ RAM từ từ và cải thiện đọc log Roblox."
+    ],
+    "en": [
+      "Fixed ghost processes, added hang guard, gradual RAM stepping and incremental Roblox log reading."
+    ]
+  },
+  {
+    "version": "2.6.4",
+    "date": "2026-11-09",
+    "vi": [
+      "Sửa lỗi: Slider giới hạn CPU cho phép chọn 10–100% và áp liên tục cho mọi acc.",
+      "Mới: Giới hạn RAM cứng (hard working-set max) áp liên tục và tự gỡ khi thoát app."
+    ],
+    "en": [
+      "Fix: CPU limit slider allows 10–100% and applies continuously to every account.",
+      "New: Hard working-set RAM limit applied continuously and cleared on exit."
+    ]
+  },
+  {
+    "version": "2.6.2",
+    "date": "2026-11-08",
+    "vi": [
+      "Sửa lỗi WebView2 từ lần đăng nhập thứ 2 và gom toàn bộ WebView2 vào thư mục dữ liệu.",
+      "Sửa lỗi báo cáo Discord 400 khi chạy nhiều acc và ghi file an toàn cho vault.key / games.json."
+    ],
+    "en": [
+      "Fixed WebView2 sign-in error on 2nd login and consolidated WebView2 inside the data folder.",
+      "Fixed Discord HTTP 400 with many running accounts and made vault.key / games.json writes atomic."
+    ]
+  },
+  {
+    "version": "2.6.1",
+    "date": "2026-11-08",
+    "vi": [
+      "Sửa lỗi ghi đè acc khi thêm acc thứ 2, thêm chống crash-loop (5 lần/10 phút), tự thử lại 3 lần và tự sao lưu accounts.dat.bak."
+    ],
+    "en": [
+      "Fixed account overwrite when adding a 2nd account, added crash-loop guard (5/10m), auto-retry x3 and accounts.dat.bak backup."
+    ]
+  },
+  {
+    "version": "2.6.0",
+    "date": "2026-11-08",
+    "vi": [
+      "Mới: Tự quét và chọn client (Roblox gốc, Bloxstrap, Fishstrap, Voidstrap) theo từng tài khoản kèm kiểm tra nhanh trước khi mở."
+    ],
+    "en": [
+      "New: Auto-detect and choose client (official Roblox, Bloxstrap, Fishstrap, Voidstrap) per account with preflight checks."
+    ]
+  },
+  {
+    "version": "2.5.0",
+    "date": "2026-11-08",
+    "vi": [
+      "Bản trước khi có tự động cập nhật qua GitHub."
+    ],
+    "en": [
+      "Version before GitHub auto-update was added."
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-11-07",
+    "vi": [
+      "Phát hành đầu tiên."
+    ],
+    "en": [
+      "First release."
+    ]
+  }
+]
