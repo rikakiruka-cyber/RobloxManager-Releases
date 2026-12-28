@@ -1,5 +1,25 @@
 [
   {
+    "version": "7.0.0",
+    "date": "2026-12-28",
+    "vi": [
+      "Kiến trúc giao diện **Option A Compact (`v7.0 Studio`)** làm lại hoàn toàn từ đầu — gọn gàng hơn và nhẹ máy tối đa:",
+      "• **Bỏ hẳn thanh sidebar trái cũ**: thay bằng **Floating Top Navigation Dock** dạng pill nổi ở đỉnh cửa sổ (`Tổng quan · Tài khoản · VPN · Lưới · Discord · Admin`) kèm nút Tiện ích tròn (Trợ giúp / Cài đặt) gọn đẹp.",
+      "• **Buồng đồng hồ Bento 2 cột bất đối xứng**: **Đồng hồ vòng cung SVG RAM & CPU** + **biểu đồ đường trực tiếp 24 nhịp** + dải thông số Đang chạy / Văng / Uptime + thanh chọn Preset & Client/Game gom gọn bên trái.",
+      "• **Thay bảng DataGrid nặng nề bằng Danh sách thẻ (Virtualizing Card ListBox)**: mỗi phiên Roblox là 1 thẻ hiện thanh RAM mini, CPU và 3 nút thao tác nhanh trực tiếp (**Tối ưu · Chi tiết · Tắt**).",
+      "• **Màn hình Login & Nhập Key `TRIKA_` 2 cột hoàn toàn mới** cùng Splash Screen SVG mượt.",
+      "• **Tối ưu hiệu năng cho máy yếu / Intel HD iGPU**: bỏ hoàn toàn `BitmapCache` nền ẩn khi tắt Aurora (tiết kiệm ~15 MB VRAM), 0 hiệu ứng bóng mờ nặng, đồng hồ & biểu đồ chỉ cập nhật đúng nhịp poll 1–2s (0% CPU nền)."
+    ],
+    "en": [
+      "Ground-up **Option A Compact (`v7.0 Studio`)** architectural redesign — tighter layout and ultra-low overhead:",
+      "• **Zero left sidebar**: replaced with a centered **Floating Top Navigation Pill Dock** (`Overview · Accounts · VPN · Grid · Discord · Admin`) and circular utility icon buttons.",
+      "• **2-Column Asymmetric Bento Cockpit**: side-by-side **SVG Radial Arc Gauges (RAM & CPU)** + **24-sample live vector sparkline** + inline Running/Crashed/Uptime strip + compact Preset & Client/Game dock on the left.",
+      "• **Lightweight Virtualized Instance Cards** replacing the heavy WPF DataGrid: each Roblox tab shows a live mini RAM bar, CPU readout, and inline 1-click **Optimize · Details · Kill** buttons.",
+      "• **Redesigned 2-Column Split Login & `TRIKA_` Key Gate** plus animated hexagonal SVG Splash Screen.",
+      "• **Zero-Lag Optimization (Intel HD iGPU friendly)**: collapsed unused Aurora offscreen `BitmapCache` (~15 MB VRAM saved), zero heavy DropShadow/Blur effects, and poll-driven gauges/sparklines (~0% idle CPU)."
+    ]
+  },
+  {
     "version": "6.0.0",
     "date": "2026-12-28",
     "vi": [
