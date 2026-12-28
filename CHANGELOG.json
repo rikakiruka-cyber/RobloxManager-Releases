@@ -1,5 +1,17 @@
 [
   {
+    "version": "5.0.1",
+    "date": "2026-12-28",
+    "vi": [
+      "Sửa lỗi `The deserialization constructor for type ... contains parameters with null names` xảy ra ngay sau khi đăng nhập Discord thành công ở bản v5.0.0 (do Obfuscar xóa tên tham số constructor của kiểu ẩn danh C# dùng bởi `System.Text.Json`).",
+      "Giữ nguyên toàn bộ lớp bảo vệ Obfuscar (ẩn chuỗi, đổi tên symbol, `SuppressIldasm`) + `ReadyToRun` + xác thực Ed25519 trong C++ `NativeEngine.dll` và kiểm chứng thành công toàn bộ 18 kiểu JSON ẩn danh trên DLL đã làm rối."
+    ],
+    "en": [
+      "Fixed `The deserialization constructor for type ... contains parameters with null names` right after Discord login succeeded in v5.0.0 (caused by Obfuscar stripping constructor parameter names on C# anonymous types serialized by `System.Text.Json`).",
+      "Preserves full Obfuscar protection (string hiding, symbol renaming, `SuppressIldasm`) + `ReadyToRun` + native C++ Ed25519 verification, verified across all 18 anonymous JSON payload types directly on the obfuscated assembly."
+    ]
+  },
+  {
     "version": "5.0.0",
     "date": "2026-12-28",
     "vi": [
