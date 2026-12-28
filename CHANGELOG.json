@@ -1,5 +1,26 @@
 [
   {
+    "version": "8.0.1",
+    "date": "2026-12-28",
+    "vi": [
+      "Sửa lỗi nghiêm trọng sau khi **Đăng xuất (Logout)** hoặc mở lại app bị ẩn mất bảng đăng nhập Discord (do `AuthGateOverlay` thiếu `Grid.ColumnSpan=\"2\"` nên bị thu về cột `0px`).",
+      "Sửa lỗi **màn hình Loading & toàn bộ Animation bị tắt ngầm** trên máy bật chế độ tối ưu hiệu năng Windows (`ClientAreaAnimation=False`) — toàn bộ màn hình loading và chuyển cảnh nay luôn hoạt động mượt trên mọi máy.",
+      "Mới: **3 Màn hình Loading riêng biệt (3.4–3.6 giây)** cho từng thể loại giao diện khi khởi động và khi chuyển giao diện:",
+      "• **Studio Horizon Loader**: Vòng lục giác TolRoRika đồng tâm kèm phần trăm thời gian thực.",
+      "• **Chill Sunset Pixel Loader**: Hình nền pixel hoàng hôn kèm thanh tiến độ 10 khối pixel bo tròn và hiệu ứng mặt trời trôi.",
+      "• **Cyberpunk 2077 Loader**: Bối cảnh Night City + ma trận 16 đèn LED + dòng lệnh Netrunner Boot chạy từng bước.",
+      "Mới: **Màn hình Loading đăng nhập 2 giây + Animation cho toàn bộ luồng Login/Key**: hiện rõ 2 cách vào tool (**Cách 1: Nhập Key `TRIKA_`** hoặc **Cách 2: Owner cấp Credit trực tiếp → bấm Kiểm tra Credit & Vào Tool**), có hiệu ứng mở thẻ 2 bên và trượt mượt giữa các bước.",
+      "Rà soát căn chỉnh toàn bộ **105+ icon SVG & văn bản**: sửa 3 icon mở nét (`IconActivity`, `IconSunset`, `IconChevronRight`) thành vector kín sắc nét, căn giữa đồng bộ toàn bộ `<Viewbox>` và rút gọn nhãn nút Client tránh cắt chữ."
+    ],
+    "en": [
+      "Fixed critical bug where **Logout** or fresh relaunch hid the Discord Login / Key gate (caused by `AuthGateOverlay` missing `Grid.ColumnSpan=\"2\"` inside `BodyLayoutGrid`).",
+      "Fixed **Loading Screens and UI Animations silently skipped** on Windows PCs with `ClientAreaAnimation=False` (Best Performance mode) — in-app transitions and loaders now always run smoothly.",
+      "New: **3 Separate Bespoke Loading Screens (3.4–3.6s)** for each UI Style on startup and style switching (Studio concentric hex pulse, Chill Sunset Pixel stepped blocks, Cyberpunk 2077 16-LED matrix + Netrunner boot terminal).",
+      "New: **2-Second Login Loading Transition + Full Login Gate Animations** clearly highlighting both unlock paths (**Option 1: Redeem `TRIKA_` Key** or **Option 2: Direct Owner Credit → Check Credit & Enter**).",
+      "Full SVG & alignment polish across **105+ vector icons**: converted open-path geometries (`IconActivity`, `IconSunset`, `IconChevronRight`) to crisp closed-contour fills, globally centered all `<Viewbox>` icons, and fixed client button truncation."
+    ]
+  },
+  {
     "version": "8.0.0",
     "date": "2026-12-28",
     "vi": [
