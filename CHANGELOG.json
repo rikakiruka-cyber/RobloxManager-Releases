@@ -1,5 +1,17 @@
 [
   {
+    "version": "5.1.1",
+    "date": "2026-12-28",
+    "vi": [
+      "Sửa lỗi phóng to toàn màn hình (`Maximize`) bị thanh Taskbar Windows che mất thanh trạng thái và phần đáy sidebar bằng hook Win32 `WM_GETMINMAXINFO` chuẩn theo vùng làm việc (`rcWork`) của màn hình.",
+      "Xếp dọc 2 mục **Trợ giúp** và **Cài đặt** đầy đủ chiều rộng ở đáy sidebar để không còn bị cắt chữ (`Help Cente` / `App Setting`) hay bóp méo icon bánh răng."
+    ],
+    "en": [
+      "Fixed maximized borderless window overflowing underneath the Windows Taskbar (hiding the status bar and sidebar footer) via Win32 `WM_GETMINMAXINFO` constrained to the monitor's exact work area (`rcWork`).",
+      "Stacked **Help Center** and **App Settings** as full-width sidebar footer rows so labels and the gear SVG icon never clip or overlap."
+    ]
+  },
+  {
     "version": "5.1.0",
     "date": "2026-12-28",
     "vi": [
