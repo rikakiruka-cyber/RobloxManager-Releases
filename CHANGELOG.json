@@ -1,5 +1,17 @@
 [
   {
+    "version": "5.0.2",
+    "date": "2026-12-28",
+    "vi": [
+      "Sửa lỗi `License signature verification failed (code -5)` khi mở tool từ thư mục có sẵn file `NativeEngine.dll` phiên bản cũ (v4.x) nằm cạnh file `.exe`.",
+      "Nâng cấp cơ chế nạp `NativeEngine.dll` chống DLL hijacking: tự giải nén file nhúng theo mã **SHA-256** (`NativeEngine_<hash>.dll`) và dùng `NativeLibrary.SetDllImportResolver` để luôn ưu tiên tuyệt đối đúng bản v5 có xác thực chữ ký **Ed25519** + **HWID**."
+    ],
+    "en": [
+      "Fixed `License signature verification failed (code -5)` when launching the executable from a folder containing a stale v4.x `NativeEngine.dll` beside the `.exe`.",
+      "Hardened `NativeEngine.dll` loading against DLL shadowing/hijacking: extracts embedded bytes with **SHA-256** verification (`NativeEngine_<hash>.dll`) and binds P/Invoke via `NativeLibrary.SetDllImportResolver` so v5 Ed25519/HWID exports are always loaded cleanly."
+    ]
+  },
+  {
     "version": "5.0.1",
     "date": "2026-12-28",
     "vi": [
