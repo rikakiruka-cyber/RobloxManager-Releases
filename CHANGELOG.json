@@ -1,5 +1,21 @@
 [
   {
+    "version": "5.1.0",
+    "date": "2026-12-28",
+    "vi": [
+      "Thiết kế lại toàn bộ bố cục giao diện **Studio OLED v5.1** (phong cách Linear / Raycast):",
+      "• **Sidebar mở rộng (`204px`) có nhãn rõ ràng + vạch nhấn dọc bên trái** chia 2 nhóm `ĐIỀU HƯỚNG` và `KHỞI CHẠY NHANH` (nút chọn Client/Game hiển thị tên trực tiếp + nút Tối ưu nhanh + thanh Trợ giúp / Cài đặt ghim đáy).",
+      "• **100% Vector SVG đồng bộ toàn app**: gỡ sạch toàn bộ emoji còn sót trong Cài đặt, Trợ giúp, VPN, Lưới cửa sổ và Quản lý tài khoản.",
+      "• **Màn hình trống (Empty State)** tinh tế khi chưa mở Roblox, bảng điều khiển kéo rộng cân đối trên màn hình lớn (`1140×760`) và bảng màu OLED Carbon Pro sâu sắc nét hơn."
+    ],
+    "en": [
+      "Full **Studio OLED v5.1** layout redesign (Linear / Raycast desktop workspace):",
+      "• **Expanded `204px` Navigation Sidebar** with readable labels, left active accent bars, grouped `WORKSPACE` & `QUICK LAUNCH` sections (live Client/Game quick pills + Quick Optimize CTA + pinned Help / Settings footer).",
+      "• **100% Vector SVG across the entire app**: removed every remaining emoji across Settings, Help Center, VPN, Window Grid, and Account Manager.",
+      "• Added sleek **Overview Empty State** when 0 Roblox windows are running, wider responsive view cards (`1140×760`), and refined deeper OLED Carbon Pro surfaces."
+    ]
+  },
+  {
     "version": "5.0.2",
     "date": "2026-12-28",
     "vi": [
