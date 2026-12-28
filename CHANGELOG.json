@@ -1,5 +1,25 @@
 [
   {
+    "version": "6.0.0",
+    "date": "2026-12-28",
+    "vi": [
+      "Mới: **Splash Screen khởi động với Logo SVG lục giác ở giữa màn hình + thanh loading mượt** chạy đồng thời bước nạp NativeEngine, Theme Tokens và phiên Discord.",
+      "Thiết kế lại toàn diện **Giao diện & Hệ thống nút 5 cấp (`v6.0 Studio`)**:",
+      "• **Màn hình Login & Nhập Key `TRIKA_` làm lại từ đầu**: thẻ nổi 2 tầng kèm họa tiết mạch SVG tinh tế, tự hiện icon SVG xanh khi gõ đúng định dạng `TRIKA_`, nút Discord Blurple nổi bật và nút chuyển ngôn ngữ VI/EN dạng segmented pill.",
+      "• **Thêm 5 Appearance hoàn toàn mới cực đẹp** (*Midnight Void, Nordic Frost, Tokyo Neon, Obsidian Gold, Velvet Sakura* — tổng cộng **11 chủ đề**) hiển thị bằng **thẻ xem trước giao diện mini** có 3 chấm màu và nhãn `NEW`.",
+      "• **Sắp xếp lại thanh điều khiển Tổng quan & toàn bộ Animation**: nhóm Preset dạng Segmented Pill, nút hành động chính dạng Solid nổi bật, hiệu ứng stagger 3 thẻ KPI, chuyển cảnh `200ms QuarticEase` và **100% Vector SVG (0 emoji)**.",
+      "Mới: **Bảo vệ iGPU Intel chống Crash Tab #2 (`Event 4101 igfx`)**: tự nhận diện Intel HD Graphics (như HD 4400) để không ép `gpuLowPri` khi chạy từ 2 tab trở lên, đồng thời nâng cấp 1-click Chống Crash GPU lên `TdrDelay 15s / TdrDdiDelay 20s` + tắt **DWM MPO (`OverlayTestMode=5`)**."
+    ],
+    "en": [
+      "New: **Animated SVG Startup Splash Screen** with centered geometric hexagonal brand emblem, pulsing accent ring, and fast smooth progress bar synchronized with real startup initialization.",
+      "Ground-up **v6.0 Studio UI & 5-Tier Button System Redesign**:",
+      "• **Redesigned Login & `TRIKA_` Key Gate**: floating card with subtle geometric SVG circuit accents, live emerald SVG validation badge for `TRIKA_` keys, vibrant Discord Blurple CTA, and segmented VI/EN switcher.",
+      "• **5 Brand-New Signature Appearance Themes** (*Midnight Void, Nordic Frost, Tokyo Neon, Obsidian Gold, Velvet Sakura* — **11 themes total**) rendered as visual mini-dashboard preview cards with color dots and `NEW` badges.",
+      "• **Refined Overview Control Dock & Full Motion Choreography**: recessed segmented Preset strip, solid high-contrast primary CTAs across every screen, staggered Bento KPI entrances, cancellable `200ms QuarticEase` view transitions, and **100% pure Vector SVG (zero emojis)**.",
+      "New: **Intel iGPU Anti-Starvation Shield (Tab #2 `Event 4101 igfx` fix)**: detects legacy Intel HD integrated GPUs and automatically skips WDDM `BelowNormal` GPU throttling when 2+ tabs run, plus upgraded 1-click GPU Guard (`TdrDelay 15s / TdrDdiDelay 20s` + **DWM MPO off**)."
+    ]
+  },
+  {
     "version": "5.1.1",
     "date": "2026-12-28",
     "vi": [
