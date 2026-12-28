@@ -1,5 +1,27 @@
 [
   {
+    "version": "8.0.0",
+    "date": "2026-12-28",
+    "vi": [
+      "Đổi tên thương hiệu toàn diện sang **TolRoRika** (cửa sổ, Splash, Login, khay hệ thống, Discord Webhook, hộp thoại cập nhật — vẫn giữ nguyên 100% dữ liệu tài khoản/config cũ và tự cập nhật mượt).",
+      "Mới: **Hệ thống 3 Thể Loại Giao Diện hoàn toàn khác bố cục × 11 Bảng Màu (33 biến thể)**:",
+      "• **Chill Sunset Pixel**: Hình nền phong cảnh hoàng hôn buổi chiều chuẩn Pixel Art (`NearestNeighbor` sắc nét) kèm chế độ đom đóm động/đứng yên, thanh điều hướng **Floating Bottom Dock** ở đáy và thẻ kính mờ bo tròn (`18px`) với animation trôi nổi êm ái.",
+      "• **Cyberpunk 2077 Netrunner HUD**: Hình nền **Night City** sau mưa + lưới scanline vector + **Left Angular Tactical Rail (`60px`)** bên trái + **dải đồng hồ LED 12 vạch phân đoạn (`SYS // RAM`, `CORE // CPU`)** + thẻ góc cắt (`2px`) và animation khóa khung HUD tốc độ cao.",
+      "• **Studio Horizon**: Nâng cấp tinh tế bố cục Top Floating Dock + Bento 2 cột với vạch nhấn đỉnh sắc nét và thác trượt dọc mượt.",
+      "Mới: **Màn hình Loading Chuyển Giao Diện (`StyleTransitionOverlay`)** kèm nút đổi nhanh 1-click trên đỉnh và bộ animation mở màn riêng cho từng thể loại.",
+      "Tối ưu hiệu năng siêu mượt cho chính app TolRoRika: tự đóng băng 100% hiệu ứng động khi bấm sang Roblox hoặc thu nhỏ (`0% CPU`), tự giải phóng ảnh nền khi ở chế độ Studio (`0 MB VRAM`), không dùng bóng mờ nặng GPU."
+    ],
+    "en": [
+      "Complete brand rename to **TolRoRika** across window chrome, Splash, Login/Key Gate, System Tray, Discord Webhook, and updater (100% backward-compatible with saved accounts/config and seamless auto-update).",
+      "New: **3 Structurally Distinct UI Styles × 11 Color Palettes (33 Combinations)**:",
+      "• **Chill Sunset Pixel**: Crisp `NearestNeighbor` golden-hour pixel-art landscape backdrop with optional drifting twilight motes (or static 0% CPU), **Floating Bottom Pill Dock**, translucent rounded lounge cards (`18px`), and gentle float animations.",
+      "• **Cyberpunk 2077 Netrunner HUD**: Atmospheric **Night City** skyline + static vector scanlines + **Left Angular Tactical Icon Rail (`60px`)** + **12-segment Hardware LED Meters (`SYS // RAM`, `CORE // CPU`)** + sharp `2px` HUD cards and snappy horizontal lock-in animations.",
+      "• **Studio Horizon**: Refined Floating Top Dock + 2-column Bento Cockpit with hairline accent bars and smooth vertical cascade choreography.",
+      "New: **Style-Switch Loading Transition Screen** with 1-click header switcher and bespoke full entrance animations for all 3 styles.",
+      "Ultra-smooth TolRoRika app engine optimization: auto-freezes all ambient animations on `Deactivated`/`Minimized` (`0%` gaming CPU overhead), unloads backdrops in Studio mode (`0 MB` VRAM), zero DropShadow/Blur effects."
+    ]
+  },
+  {
     "version": "7.0.1",
     "date": "2026-12-28",
     "vi": [
