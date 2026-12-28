@@ -1,5 +1,15 @@
 [
   {
+    "version": "7.0.1",
+    "date": "2026-12-28",
+    "vi": [
+      "Sửa triệt để lỗi lấn chữ/che tab trên thanh điều hướng đỉnh khi thu nhỏ cửa sổ (`900px–1060px`): chuyển nút trạng thái `VPN: OFF` xuống gọn ở thanh chân trang (`Height 22px`), co gọn khoảng cách pill điều hướng và tự động ẩn tiêu đề `ROBLOX MANAGER` (giữ logo lục giác + `v7`) khi cửa sổ nhỏ hơn `1080px` để 6 mục kể cả `Admin` không bao giờ bị cắt hay đè lên nhau."
+    ],
+    "en": [
+      "Fixed top navigation bar clipping and overlapping at narrow window widths (`900px–1060px`): moved the `VPN: OFF` status pill into the bottom footer dock (`22px`), tightened top pill padding, and auto-collapsed the brand title below `1080px` (keeping the hex logo + `v7` badge) so all 6 navigation pills including `Admin` stay 100% unclipped."
+    ]
+  },
+  {
     "version": "7.0.0",
     "date": "2026-12-28",
     "vi": [
