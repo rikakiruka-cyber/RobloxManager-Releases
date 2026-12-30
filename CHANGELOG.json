@@ -1,5 +1,31 @@
 [
   {
+    "version": "9.0.0",
+    "date": "2026-12-30",
+    "vi": [
+      "Viết lại toàn diện lõi ứng dụng sang **100% Rust thuần (Tauri v2)** — biên dịch mã máy native gọn nhẹ, khởi động tức thì, bảo mật chống dịch ngược mạnh hơn hẳn .NET IL, đồng thời giữ tương thích **100% dữ liệu cũ** (`config.json`, `accounts.dat` mã hóa DPAPI + AES-256-GCM, HWID v5, `discord_session.dat`, máy chủ key `TRIKA_` và Auto-Update).",
+      "Thiết kế lại hoàn toàn **3 Thể Loại Giao Diện Chính kèm Hình Nền Động Canvas 2D**:",
+      "• **Studio Horizon**: Floating Top Dock + Bento Command Deck với nền cực quang lụa & lưới điểm động tương thích cả nền sáng/tối.",
+      "• **Chill Sunset Pixel**: Floating Bottom Dock + không gian lounge thoáng rộng với nền **Pixel Art hoàng hôn động 320×180** (mây trôi, mặt trời lấp lánh trên mặt nước, phố đèn ấm và đom đóm bay sắc nét).",
+      "• **Cyberpunk 2077**: Left Tactical Rail (`64px`) + dải **12 đèn LED phần cứng** + nền **Night City mưa neon động** và lưới chân trời.",
+      "Mới: **36 Bảng Màu dựng sẵn** chia 6 nhóm (Dark Pro / Light Studio / Cyber Neon / Chill & Sunset / Thiên nhiên / OLED Đen Tuyền) tương thích toàn bộ 3 giao diện (`108` tổ hợp) chuẩn tương phản WCAG AA.",
+      "Mới: **Trình Tùy Chỉnh Màu Bằng CSS Trực Tiếp** (bảng chọn màu đồng bộ biến `:root` + ô viết CSS tự do xem trước tức thì, nhập/xuất `.css` và nút Đặt lại an toàn).",
+      "Sửa triệt để lỗi thanh kéo giới hạn: **CPU (`10–100%` kéo mượt từng `1%`)**, **RAM (`0` hoặc `256–8192 MB` kéo mượt từng `1 MB`, bỏ làm tròn `256 MB`)**, **Lưới cửa sổ (`1px`)** kèm ô gõ số trực tiếp.",
+      "Tối ưu hoàn toàn cho **Windows 10 & Windows 11 trên mọi dòng GPU (Intel HD/UHD/Iris, AMD, NVIDIA), CPU & RAM**: tự chọn FPS nền động thích ứng (`Auto / 60 / 30 / Đứng yên`), tự đóng băng `0% CPU/GPU` khi ẩn nền hoặc đang chơi Roblox, kèm 4 màn hình loading riêng mượt mà."
+    ],
+    "en": [
+      "Full rewrite into **100% native Rust (Tauri v2)** — compact compiled machine code with stronger anti-RE hardening and **100% backward compatibility** with existing v8 user data (`config.json`, DPAPI + AES-256-GCM `accounts.dat`, byte-identical HWID v5, `discord_session.dat`, `TRIKA_` license server & Auto-Update).",
+      "Completely redesigned **3 Distinct Main UI Layouts with Procedural Animated Backgrounds**:",
+      "• **Studio Horizon**: Floating Top Dock + Bento Command Deck with flowing aurora silk & architectural dot-grid backdrop.",
+      "• **Chill Sunset Pixel**: Floating Bottom Dock + airy lounge layout with a true **320×180 animated Pixel Art twilight sunset** (drifting clouds, shimmering water reflections, warm town lights & floating fireflies).",
+      "• **Cyberpunk 2077**: Left 64px Tactical Rail + 12-segment hardware LED rack + **animated Night City neon rain** skyline & horizon grid.",
+      "New: **36 Curated WCAG-AA Color Palettes** across 6 groups (Dark Pro, Light Studio, Cyber Neon, Chill & Sunset, Nature, OLED Black) compatible with all 3 layouts (`108` built-in combinations).",
+      "New: **Live Custom CSS Theme Editor** with synced `:root` color swatches, real-time CSS code editor, `.css` import/export, and lockout-safe Reset.",
+      "Fixed fractional limit sliders: **CPU (`10–100%` smooth `1%` steps)**, **RAM (`0` or `256–8192 MB` smooth `1 MB` steps with zero 256-MB rounding)**, and **Grid (`1px`)** paired with direct numeric inputs.",
+      "Optimized for **Windows 10 & 11 across all GPUs (Intel/AMD/NVIDIA), CPUs & RAM**: adaptive FPS & blur throttling, instant `0% CPU/GPU` freeze when gaming or minimized, and 4 handcrafted loading screens."
+    ]
+  },
+  {
     "version": "8.0.1",
     "date": "2026-12-28",
     "vi": [
