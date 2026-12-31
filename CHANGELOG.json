@@ -1,5 +1,15 @@
 [
   {
+    "version": "9.0.3",
+    "date": "2026-12-31",
+    "vi": [
+      "Sửa lỗi thẻ **Phiên Roblox đang chạy** bị kéo giãn chiếm hết chiều cao khung ở giao diện **Studio Horizon** và **Cyberpunk 2077**: khóa `.instance-list` với `align-content: start; grid-auto-rows: max-content; flex: 1 1 0;` để mỗi tab Roblox luôn xếp hàng gọn đẹp (~58px) từ trên xuống và tự cuộn mượt bên trong khi mở nhiều tài khoản mà không đẩy trôi khung Nhật ký."
+    ],
+    "en": [
+      "Fixed **Running Roblox Sessions** cards stretching vertically across the entire container height in **Studio Horizon** and **Cyberpunk 2077**: locked `.instance-list` with `align-content: start; grid-auto-rows: max-content; flex: 1 1 0;` so each tab renders as a crisp ~58px row from the top and scrolls cleanly inside the panel when running many accounts."
+    ]
+  },
+  {
     "version": "9.0.2",
     "date": "2026-12-31",
     "vi": [
