@@ -1,5 +1,17 @@
 [
   {
+    "version": "9.0.2",
+    "date": "2026-12-31",
+    "vi": [
+      "Sửa lỗi toàn hệ thống tham số IPC Tauri v2 (`invalid args assetUrl` khi bấm **Tải & Cài ngay** và 11 lệnh `snake_case` khác như lưu cấu hình, mở tài khoản 1-click, thêm game, VPN WARP/Proxy, đổi thứ tự Lưới, GPU Guard, Admin): bật `rename_all = \"snake_case\"` đồng bộ cho toàn bộ 45 lệnh Rust.",
+      "Cải thiện trình tự thay file tự cập nhật (`copy /y` hỗ trợ chép mượt giữa ổ `C:` và `D:` lẫn đường dẫn có dấu tiếng Việt) và hiển thị chữ in đậm / mã màu sạch đẹp trong hộp thoại Cập nhật & Lịch sử phiên bản."
+    ],
+    "en": [
+      "Fixed systemic Tauri v2 IPC argument-name mismatch (`invalid args assetUrl` on **Download & Install** and 11 other `snake_case` commands including config save, 1-click account launch, game catalog, VPN secrets/WARP, Grid reorder, GPU Guard, and Owner Admin) by standardizing all 45 Rust commands on `rename_all = \"snake_case\"`.",
+      "Hardened auto-update self-replace script (`copy /y` + UTF-8 `chcp 65001` for cross-drive `C:` → `D:` updates) and formatted inline bold/code tags cleanly in the Update modal and Changelog."
+    ]
+  },
+  {
     "version": "9.0.1",
     "date": "2026-12-31",
     "vi": [
