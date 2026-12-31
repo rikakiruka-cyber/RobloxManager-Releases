@@ -1,5 +1,19 @@
 [
   {
+    "version": "9.0.1",
+    "date": "2026-12-31",
+    "vi": [
+      "Sửa triệt để lỗi sập bố cục trắng màn hình ở giao diện **Studio Horizon** và **Chill Sunset Pixel** (nguyên nhân: `#workspace-body` để cột lưới 1 là `0px` nên khi ẩn thanh trái Cyberpunk, toàn bộ nội dung chính bị ép vào cột `0px`).",
+      "Sửa triệt để lỗi thanh tiêu đề trên cùng bị **đè chữ giữa tab `Admin` và nút `Studio` / ticker Cyberpunk** khi đăng nhập tài khoản Owner: chuyển thanh tiêu đề sang lưới linh hoạt `auto 1fr auto` kèm tự co gọn ở màn hình hẹp `920px–1140px` (`0px` chồng lấn).",
+      "Sửa lỗi chữ **tự xuống dòng 2 hàng** trên thanh điều hướng nổi ở đáy của giao diện **Chill Sunset Pixel**, căn giữa trọn khung cho thẻ trạng thái trống và ẩn hoàn toàn drawer khi đóng tránh hở viền cạnh phải."
+    ],
+    "en": [
+      "Fixed critical collapsed blank stage in **Studio Horizon** and **Chill Sunset Pixel** layouts (`#workspace-body` column 1 was `0px` when the Cyberpunk left rail was hidden, squeezing `#main-stage` into `0px`).",
+      "Fixed top titlebar overlap between the `Admin` navigation tab and the `Studio` style button / Cyberpunk ticker when signed in as Owner by switching `#titlebar` to asymmetric `auto minmax(0, 1fr) auto` with clean `920px–1140px` responsive collapsing (`0px` overlap verified).",
+      "Fixed 2-line text wrapping in the **Chill Sunset Pixel** Floating Bottom Dock pills, centered empty-state cards across full width, and set `visibility: hidden` on closed drawers to eliminate right-edge bleed."
+    ]
+  },
+  {
     "version": "9.0.0",
     "date": "2026-12-30",
     "vi": [
